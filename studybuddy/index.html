@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Study Buddy — Create Quiz</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Study Buddy</h1>
+      <div class="subtitle">Paste your study notes and create a multiple-choice quiz automatically.</div>
+
+      <label for="notes">Your study notes</label>
+      <textarea id="notes" placeholder="Put your text here..." rows="10"></textarea>
+
+      <div class="controls">
+        <div style="flex:1;min-width:180px">
+          <label for="quizTitle">Quiz title</label>
+          <input id="quizTitle" placeholder="Optional title" />
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px"><input id="useLLM" type="checkbox" /> Use LLM (server)</label>
+        <button id="createBtn" class="btn primary">Create quiz</button>
+      </div>
+
+      <p class="hint">The generator creates multiple-choice questions (A–D). If LLM fails, the app falls back to a local generator.</p>
+    </div>
+  </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <h2>Create quiz</h2>
+        <label for="numQ">How many questions?</label>
+        <input id="numQ" type="number" min="1" max="100" value="10" />
+        <div class="modal-actions">
+          <button id="proceedBtn" class="btn primary">Proceed</button>
+          <button id="cancelBtn" class="btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading" class="modal hidden" aria-hidden="true">
+      <div class="modal-content" style="max-width:520px;text-align:center">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3 style="margin-top:10px">Generating quiz…</h3>
+        <p class="hint" style="color:var(--muted)">This may take a few seconds depending on the selected provider and number of questions.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>

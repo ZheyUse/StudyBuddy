@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Study Buddy — Quiz</title>
+  <link rel="stylesheet" href="quiz.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="wrap">
+    <main class="quiz-container">
+    <header>
+      <h1 id="quizTitle">Quiz</h1>
+      <div id="meta"></div>
+    </header>
+
+    <section id="questionArea" class="card">
+      <div id="qnum" class="qnum"></div>
+      <div id="question" class="question"></div>
+      <div id="choices" class="choices"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <div class="actions">
+        <button id="nextBtn" class="btn primary" disabled aria-disabled="true">Next</button>
+        <button id="quitBtn" class="btn secondary">Quit</button>
+      </div>
+    </section>
+
+    <section id="resultArea" class="card hidden">
+      <h2>Results</h2>
+      <p id="scoreText"></p>
+  <button id="retakeBtn" class="btn primary">Retake</button>
+  <button id="backBtn" class="btn secondary">Back</button>
+    </section>
+  </main>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
